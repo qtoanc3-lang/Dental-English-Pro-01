@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm toán Dental English Pro, Kế hoạch Update lõi v6 & Lộ trình 28 ngày</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Tier 2 Balanced · Dental Education & Web App Upgrade Strategy
+     * Hero: asymmetric split (headline + deck cols 1–8, emphasis numeral 383 cols 9–12)
+     * Section order: Hero + Verdict → 3-Col Feature Gap Audit → SVG 1 (383-Term Unit Breakdown) → Open Table 1 (3-Phase Upgrade Plan) → SVG 2 (Feature Parity: Dental Pro vs Everyday v6) → Open Table 2 (28-Day Study Roadmap) → Full-Bleed Dark Band (Execution Strategy) → Pull Quote
+     * Fonts: Fraunces (headline & pull quote) · Plus Jakarta Sans (body) · JetBrains Mono (data labels, table headers, SVG ticks)
+     * Palette: Cool Clinical Ice (#F1F5F9) · Ink (#0F172A) · Clinical Teal (#0D9488 / #0B524C) · Alert Rose (#BE123C / #9F1239)
+     * Image radius: 0 · Emphasis moment: Hero numeral 383 · Signature element: 383-Term Distribution + Feature Parity Gap · Charts: Horizontal bar + Parity comparison bar (inline SVG)
+     */
+    :root {
+      --paper: #F1F5F9;
+      --ink: #0F172A;
+      --ink2: #283548;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0D9488;
+      --accent-text: #0B524C;
+      --accent-2: #BE123C;
+      --accent-2-text: #9F1239;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      padding: 64px clamp(24px, 10vw, 112px) 90px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 24px;
+    }
+
+    .sec {
+      margin-top: 92px;
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 5vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .deck {
+      font-size: 18.5px;
+      line-height: 1.56;
+      color: var(--ink2);
+      max-width: 58ch;
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 3.2vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 18.5px;
+      line-height: 1.35;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 15px 0;
+      color: var(--ink2);
+    }
+
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    /* Hero Split */
+    .hero-left {
+      grid-column: 1 / 9;
+      padding-right: 16px;
+    }
+
+    .hero-right {
+      grid-column: 9 / 13;
+      border-left: 1px solid var(--hair);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-numeral {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(84px, 9vw, 130px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+      margin: 0 0 12px 0;
+    }
+
+    .hero-num-caption {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink2);
+      margin: 0;
+    }
+
+    .verdict-strip {
+      margin-top: 40px;
+      padding-top: 26px;
+      border-top: 2px solid var(--ink);
+      grid-column: 1 / 13;
+    }
+
+    .verdict-lead {
+      font-size: 17.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      max-width: 74ch;
+      margin: 0;
+    }
+
+    /* 3-Column Open Strip (0 cards) */
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      border-top: 1px solid var(--hair);
+      padding-top: 28px;
+      margin-top: 30px;
+    }
+
+    .strip-metric {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent-2-text);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .strip-metric.teal { color: var(--accent-text); }
+
+    /* Figures & SVG */
+    figure {
+      margin: 34px 0 0 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 18.5px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 14px 0;
+    }
+
+    figcaption {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 10px;
+      border-top: 1px solid var(--hair);
+      padding-top: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Open Tables (max 3, 0 boxes, no zebra) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 26px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 12px 14px 12px 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 15px 14px 15px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink2);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .accent-cell {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    /* Full-bleed dark band (max 1) */
+    .full-bleed-band {
+      margin: 92px calc(-1 * clamp(24px, 10vw, 112px)) 0;
+      padding: 64px clamp(24px, 10vw, 112px);
+      background: #0F1F24;
+      color: #F1F5F9;
+    }
+
+    .full-bleed-band h2 { color: #FFFFFF; }
+    .full-bleed-band p { color: #CBD5E1; }
+    .full-bleed-band strong { color: #FFFFFF; }
+
+    .band-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid #26424B;
+    }
+
+    .band-cols h3 { color: #FFFFFF; }
+
+    .band-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #5EEAD4;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      margin: 84px 0 0 0;
+      padding: 34px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(24px, 2.7vw, 36px);
+      line-height: 1.32;
+      color: var(--ink);
+      max-width: 34ch;
+      text-wrap: pretty;
+    }
+
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 14px;
+      color: var(--mute);
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-left, .hero-right {
+        grid-column: 1 / 13;
+        padding: 0;
+        border-left: none;
+      }
+      .hero-right {
+        border-top: 1px solid var(--hair);
+        padding-top: 22px;
+      }
+      .strip-3, .band-cols {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- HERO -->
+    <header class="grid-12">
+      <div class="hero-left">
+        <h1>Nâng cấp Dental English Pro lên lõi v6 để làm chủ trọn bộ 383 thuật ngữ Răng Hàm Mặt</h1>
+        <p class="deck">Đối chiếu mã nguồn thực tế của <strong>Dental English Pro</strong> (<code>code-merger (1).zip</code>) với động cơ <strong>Everyday English Pro v6</strong> và giáo trình <code>UNIT 1-UNIT 7.docx</code>, từ đó chốt kế hoạch nâng cấp 3 đợt và lộ trình học 28 ngày.</p>
+      </div>
+      <div class="hero-right">
+        <p class="hero-numeral">383</p>
+        <p class="hero-num-caption">thuật ngữ chuyên ngành RHM có sẵn trong <code>SEED_DATA_191</code> (7 Unit + Từ vựng bổ trợ) chạy độc lập trên bộ nhớ <code>dental_pro_*</code>.</p>
+      </div>
+
+      <div class="verdict-strip">
+        <p class="verdict-lead"><strong>Đánh giá cốt lõi:</strong> <strong>Dental English Pro</strong> đã có tài sản quý nhất là kho <strong>383 thuật ngữ phủ đủ cả 7 Unit</strong> (0 lỗi cú pháp, 0 thiếu DOM ID), nhưng phần động cơ học tập đang đứng ở thế hệ cũ — thiếu tới <strong>16/20 tính năng quan trọng</strong> đã có trên Everyday English Pro v6. Hướng đi tối ưu nhất là <strong>giữ nguyên kho 383 từ + bộ nhớ <code>dental_pro_*</code></strong>, cấy toàn bộ lõi v6 sang, đồng thời bổ sung 3 tính năng đặc thù cho đề thi RHM (Gốc từ Latin/Hy Lạp, Ghép định nghĩa Anh–Anh và đọc số FDI).</p>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 3-COLUMN GAP AUDIT -->
+    <section class="sec">
+      <div class="measure">
+        <h2>Ba khoảng trống lớn nhất trên Dental English Pro hiện tại</h2>
+        <p>Soi trực tiếp 5.263 dòng của <code>index.html</code> trong <code>code-merger (1).zip</code> cho thấy ứng dụng gốc vẫn giữ kiến trúc tốt nhưng thiếu hẳn các cơ chế ghi nhớ dài hạn và chống học vẹt mà bạn vừa hoàn thiện ở bản Everyday v6.</p>
+      </div>
+
+      <div class="strip-3">
+        <div>
+          <span class="strip-metric">Thiếu 16 / 20 tính năng lõi v6</span>
+          <h3>Chưa có SRS Ebbinghaus &amp; Lộ trình 4 chặng</h3>
+          <p>App mới chỉ lưu cấp nhớ tĩnh <span class="mono">srsLevel 0–3</span> mà chưa có ngày đến hạn (<span class="mono">nextReviewAt</span>), chưa có bộ lọc <strong>Đến hạn hôm nay</strong>, chưa có thanh <strong>Lộ trình 4 chặng</strong>, chưa có <strong>Hiện nghĩa dưới 4 đáp án</strong>, chưa có <strong>Giải thích lý do sai</strong> và chưa có <strong>Mic luyện phát âm</strong>.</p>
+        </div>
+        <div>
+          <span class="strip-metric">Chỉ có 5 gốc từ y khoa</span>
+          <h3>Từ điển gốc từ &amp; dạng bài RHM còn mỏng</h3>
+          <p><span class="mono">MEDICAL_ROOT_LEXICON</span> hiện mới có đúng <strong>5 mục</strong>, quá ít so với 383 thuật ngữ. Ngoài ra, Quiz mới có 3 chiều cơ bản, chưa có chiều <strong>Ghép định nghĩa Anh–Anh</strong> (mục D đề thi), chưa có <strong>Hội thoại Bác sĩ–Bệnh nhân</strong> (mục G Listening) và chưa có bài tập nhanh <strong>Hệ thống đánh số FDI</strong>.</p>
+        </div>
+        <div>
+          <span class="strip-metric teal">2,08 MB rác + 4 lỗi cũ</span>
+          <h3>Còn nguyên các lỗi nền tảng trước v6</h3>
+          <p>App vẫn còn lỗi nhảy cóc <span class="mono">quizAutoNext</span>, hàm <span class="mono">getFilteredVocab()</span> tự sửa state, khóa zoom di động (<span class="mono">user-scalable=no</span>), chưa có <span class="mono">CSS.escape()</span>, chưa có nút đổi giọng <strong>UK/US</strong>, và thư mục <span class="mono">public/assets/aistudio/</span> đang chứa <strong>2,08 MB</strong> tệp dán nháp thừa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SVG 1: 383-TERM DISTRIBUTION -->
+    <section class="sec">
+      <div class="measure">
+        <h2>Phân bổ 383 thuật ngữ sẵn có khớp sát cấu trúc giáo trình 7 Unit</h2>
+        <p>Kho dữ liệu <code>SEED_DATA_191</code> trong Dental English Pro đã bao phủ trọn vẹn cả 7 Unit của giáo trình <code>UNIT 1-UNIT 7.docx</code> cộng thêm nhóm <strong>Từ vựng bổ trợ</strong> học thuật. Tuy nhiên mật độ giữa các Unit chênh lệch khá lớn (Unit 1 có 71 từ, Unit 5 có 65 từ, trong khi Unit 2 chỉ có 29 từ), vì vậy lộ trình học cần chia nhỏ các Unit nặng thành nhiều phiên thay vì ép học 1 Unit/ngày.</p>
+      </div>
+
+      <figure>
+        <p class="fig-title">Unit 1, Unit 5 và Unit 4 chiếm hơn 50% tổng khối lượng 383 thuật ngữ cần chia phiên học nhỏ</p>
+        <svg viewBox="0 0 700 440" width="100%" role="img" aria-label="Biểu đồ phân bổ 383 thuật ngữ theo 8 chuyên đề trong Dental English Pro">
+          <!-- Scale: x=220..620 (400px for 0..80 items -> 5px per item) -->
+          <line x1="220" y1="26" x2="220" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="320" y1="26" x2="320" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="420" y1="26" x2="420" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="520" y1="26" x2="520" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="620" y1="26" x2="620" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- X-axis ticks -->
+          <text x="220" y="404" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">0</text>
+          <text x="320" y="404" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">20</text>
+          <text x="420" y="404" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">40</text>
+          <text x="520" y="404" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">60</text>
+          <text x="620" y="404" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">80</text>
+          <text x="420" y="428" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Số lượng thuật ngữ trong SEED_DATA_191 (tổng 383 mục)</text>
+
+          <!-- 8 Rows, 44px spacing -->
+          <text x="206" y="56" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 1 · Danh pháp &amp; Cấu tạo</text>
+          <rect x="220" y="38" width="355" height="24" fill="#BE123C"/>
+          <text x="586" y="56" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">71 từ</text>
+
+          <text x="206" y="100" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 5 · Vệ sinh &amp; Bệnh miệng</text>
+          <rect x="220" y="82" width="325" height="24" fill="#BE123C"/>
+          <text x="556" y="100" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">65 từ</text>
+
+          <text x="206" y="144" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 4 · 9 Chuyên khoa RHM</text>
+          <rect x="220" y="126" width="290" height="24" fill="#BE123C"/>
+          <text x="521" y="144" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">58 từ</text>
+
+          <text x="206" y="188" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Từ vựng bổ trợ học thuật</text>
+          <rect x="220" y="170" width="225" height="24" fill="#0D9488"/>
+          <text x="456" y="188" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">45 từ</text>
+
+          <text x="206" y="232" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 6 · Khám &amp; X-quang</text>
+          <rect x="220" y="214" width="220" height="24" fill="#0D9488"/>
+          <text x="451" y="232" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">44 từ</text>
+
+          <text x="206" y="276" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 7 · Bệnh học Sâu răng</text>
+          <rect x="220" y="258" width="185" height="24" fill="#0D9488"/>
+          <text x="416" y="276" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">37 từ</text>
+
+          <text x="206" y="320" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 3 · Giải phẫu Khoang miệng</text>
+          <rect x="220" y="302" width="170" height="24" fill="#0D9488"/>
+          <text x="401" y="320" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">34 từ</text>
+
+          <text x="206" y="364" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Unit 2 · Mọc &amp; Thay răng</text>
+          <rect x="220" y="346" width="145" height="24" fill="#0D9488"/>
+          <text x="376" y="364" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="500">29 từ</text>
+        </svg>
+        <figcaption>Nguồn: trích xuất trực tiếp từ mảng <code>SEED_DATA_191</code> trong tệp <code>index.html</code> của <code>code-merger (1).zip</code>. Các thanh màu đỏ đánh dấu 3 Unit có mật độ từ vựng trên 55 mục cần tách làm 2–3 phiên học nhỏ.</figcaption>
+      </figure>
+    </section>
+
+    <!-- TABLE 1: 3-PHASE UPGRADE PLAN -->
+    <section class="sec">
+      <div class="measure">
+        <h2>Kế hoạch Update Dental English Pro trong 3 đợt (không mất tiến độ cũ)</h2>
+        <p>Thay vì viết lại từ đầu, cách nhanh và an toàn nhất là <strong>đồng bộ nguyên lõi động cơ Everyday English Pro v6 sang Dental English Pro</strong>, giữ nguyên toàn bộ bộ nhớ <code>dental_pro_*</code> và 383 thuật ngữ sẵn có, rồi mở rộng thêm các tính năng đặc trị cho đề thi RHM.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Đợt Update</th>
+              <th>Hạng mục kỹ thuật &amp; Sư phạm</th>
+              <th>Giá trị mang lại ngay cho người học</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="accent-cell">Đợt 1<br>Đồng bộ lõi v6</td>
+              <td>Cấy nguyên hệ thống <strong>Ebbinghaus SRS</strong> (1–3–7–14–30 ngày + bộ lọc <code>#chkOnlyDueToday</code>), <strong>Lộ trình 4 chặng</strong>, <strong>Hiện nghĩa + IPA dưới 4 đáp án</strong>, khung <strong>Giải thích vì sao sai</strong>, <strong>Mic + phân tích sai từng chữ</strong> trong Dictation, nút <strong>UK/US</strong>, <strong>Sao lưu JSON 1 chạm</strong> và vá 4 lỗi P0–P1 (<code>quizAutoNextTimer</code>, <code>CSS.escape</code>, <code>escapeHtml</code>, mở zoom di động).</td>
+              <td>Chấm dứt tình trạng ôn lặp dàn trải 383 từ; khóa chính tả cực chuẩn các thuật ngữ dài (<em>periodontitis, demineralization, cephalometric, palatoglossal</em>) và sửa ngay lỗi nhầm lẫn sau mỗi câu trắc nghiệm.</td>
+            </tr>
+            <tr>
+              <td class="accent-cell">Đợt 2<br>Đặc trị đề RHM</td>
+              <td>Mở rộng <code>MEDICAL_ROOT_LEXICON</code> từ <strong>5 → 35 gốc từ Latin/Hy Lạp</strong> (<code>odont-, endo-, peri-, ortho-, prosth-, gingiv-, -itis, supra-/sub-, intra-/extra-, xero-, hypo-, de-/re-</code>); bổ sung <strong>Chiều 4: Định nghĩa Anh–Anh &amp; Hội thoại Bác sĩ–Bệnh nhân</strong>; thêm chế độ <strong>Trắc nghiệm bẫy True/False &amp; Đọc nhanh số FDI (11–48, 51–85)</strong> thông qua cơ chế <code>grammarChoices</code>.</td>
+              <td>Luyện trúng 100% 4 phần ăn điểm cao nhất trong <code>UNIT 1-UNIT 7.docx</code>: <em>A. MCQ</em>, <em>B. True/False</em>, <em>D. Vocabulary Matching (Anh–Anh)</em> và <em>G. Listening (Bác sĩ–Bệnh nhân)</em>.</td>
+            </tr>
+            <tr>
+              <td class="accent-cell">Đợt 3<br>Dọn Repo &amp; PWA</td>
+              <td>Xóa thư mục <code>public/assets/aistudio/</code> (<strong>2,08 MB</strong> tệp dán nháp và ảnh chụp màn hình cũ) + các tệp React thừa không chạy; gắn <code>manifest.json</code> và Service Worker để chạy Offline mượt trên điện thoại.</td>
+              <td>Giảm hơn 80% dung lượng kho lưu trữ và cho phép mở app ôn 383 thuật ngữ ngay cả khi vào phòng khám/giảng đường không có mạng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SVG 2: FEATURE PARITY COMPARISON -->
+    <section class="sec">
+      <div class="measure">
+        <h2>So sánh độ hoàn thiện tính năng trước và sau khi cấy lõi v6</h2>
+        <p>Hiện tại <strong>Dental English Pro</strong> mạnh về dữ liệu chuyên ngành (383 thuật ngữ) nhưng mới đạt <strong>4/20 tiêu chuẩn kỹ thuật</strong> của phiên bản Everyday v6. Sau Đợt 1 và Đợt 2, ứng dụng sẽ hội tụ cả kho dữ liệu RHM lẫn động cơ SRS–phản xạ mạnh nhất.</p>
+      </div>
+
+      <figure>
+        <p class="fig-title">Dental English Pro hiện đạt 4/20 tiêu chuẩn lõi v6 và sẽ chạm 20/20 sau 2 đợt nâng cấp</p>
+        <svg viewBox="0 0 700 260" width="100%" role="img" aria-label="Biểu đồ so sánh số tiêu chuẩn tính năng giữa Dental English Pro hiện tại, Everyday v6 và Dental Pro sau nâng cấp">
+          <!-- Scale: x=240..620 (380px for 0..20 features -> 19px per feature) -->
+          <line x1="240" y1="24" x2="240" y2="196" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="335" y1="24" x2="335" y2="196" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="430" y1="24" x2="430" y2="196" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="525" y1="24" x2="525" y2="196" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="620" y1="24" x2="620" y2="196" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Bar 1: Dental Pro hiện tại (4/20 = 76px) -->
+          <text x="226" y="64" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Dental Pro (hiện tại)</text>
+          <rect x="240" y="44" width="76" height="30" fill="#BE123C"/>
+          <text x="328" y="64" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">4 / 20</text>
+
+          <!-- Bar 2: Everyday Pro v6 (19/20 = 361px) -->
+          <text x="226" y="122" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Everyday Pro v6</text>
+          <rect x="240" y="102" width="361" height="30" fill="#64748B"/>
+          <text x="613" y="122" fill="#334155" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">19 / 20</text>
+
+          <!-- Bar 3: Dental Pro sau Update (20/20 = 380px) -->
+          <text x="226" y="180" text-anchor="end" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Dental Pro (mục tiêu)</text>
+          <rect x="240" y="160" width="380" height="30" fill="#0D9488"/>
+          <text x="632" y="180" fill="#0B524C" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">20 / 20</text>
+
+          <!-- X-axis ticks -->
+          <text x="240" y="220" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">0</text>
+          <text x="335" y="220" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">5</text>
+          <text x="430" y="220" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">10</text>
+          <text x="525" y="220" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">15</text>
+          <text x="620" y="220" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">20</text>
+          <text x="430" y="246" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Số tiêu chuẩn kỹ thuật &amp; sư phạm đạt được (trên 20 tiêu chuẩn kiểm định)</text>
+        </svg>
+        <figcaption>Kiểm định dựa trên 20 tiêu chí kỹ thuật so sánh trực tiếp giữa <code>code-merger (1).zip</code> và <code>everyday-english-pro (6).zip</code> (gồm cả tiêu chí PWA Offline ở Đợt 3).</figcaption>
+      </figure>
+    </section>
+
+    <!-- TABLE 2: 28-DAY STUDY ROADMAP FOR 383 DENTAL TERMS -->
+    <section class="sec">
+      <div class="measure">
+        <h2>Lộ trình học mới 28 ngày cho trọn bộ 383 thuật ngữ RHM</h2>
+        <p>Với cường độ <strong>35 phút/ngày</strong> (song song với 25–30 phút học HA 1), bạn chỉ cần nạp trung bình <strong>15–18 thuật ngữ mới/ngày</strong> trong 22 ngày đầu và dành 6 ngày cuối để ép phản xạ tổng hợp. Nhờ bộ lọc <strong>Đến hạn hôm nay</strong> sau khi update lõi v6, não bộ sẽ tự động ôn xoay vòng mà không bị ngợp.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Giai đoạn</th>
+              <th>Phạm vi Unit &amp; Khối lượng</th>
+              <th>Nhịp học trên Dental English Pro</th>
+              <th>Bài tập đối chiếu trong <code>UNIT 1-UNIT 7.docx</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">Ngày 1 – 7<br>(Tuần 1)</td>
+              <td><strong>Từ vựng bổ trợ</strong> (45 từ)<br><strong>Unit 1</strong> (71 từ)</td>
+              <td>Tách làm 7 phiên (~16–17 từ/ngày). Đi đủ 4 chặng: Flashcard ➔ Quiz ➔ Dictation (khóa chính tả <em>enamel, dentin, cementum, alveolar</em>) ➔ Sprint.</td>
+              <td>Thuộc lòng bảng số <strong>FDI</strong> (`11–48`, `51–85`); làm trọn mục A–F của Unit 1 và dịch 10 câu <em>Useful Expressions</em>.</td>
+            </tr>
+            <tr>
+              <td class="num">Ngày 8 – 13<br>(Tuần 2)</td>
+              <td><strong>Unit 2</strong> (29 từ)<br><strong>Unit 3</strong> (34 từ)<br><strong>Unit 4</strong> (58 từ — phần 1)</td>
+              <td>10 phút đầu bật <strong>Đến hạn hôm nay</strong> ôn lại Unit 1; 25 phút sau nạp mới ~16 từ/ngày, chú trọng ghép cặp cứng–mềm và 9 chuyên khoa.</td>
+              <td>Đối chiếu 2 bảng tuổi mọc/thay răng (bẫy hàm trên vs hàm dưới ở Unit 2) và làm phần <em>D. Vocabulary Matching</em> Unit 2–3.</td>
+            </tr>
+            <tr>
+              <td class="num">Ngày 14 – 20<br>(Tuần 3)</td>
+              <td><strong>Unit 4</strong> (phần 2)<br><strong>Unit 5</strong> (65 từ)<br><strong>Unit 6</strong> (44 từ — phần 1)</td>
+              <td>Ôn SRS đến hạn + học cụm đối lập (<em>plaque vs calculus</em>, <em>gingivitis vs periodontitis</em>, <em>intraoral vs extraoral X-ray</em>). Luyện nói Mic các từ dài.</td>
+              <td>Tập giải đọc hiểu dạng <strong>True / False / Doesn't Say</strong> (mục F Unit 5–6), luyện thói quen không suy diễn ngoài văn bản.</td>
+            </tr>
+            <tr>
+              <td class="num">Ngày 21 – 24<br>(Tuần 4A)</td>
+              <td><strong>Unit 6</strong> (phần 2)<br><strong>Unit 7</strong> (37 từ)</td>
+              <td>Hoàn tất 383/383 mục trên Dashboard; đưa toàn bộ 4 giai đoạn sâu răng (<em>Stage 1–4</em>) về <code>mistakeCount = 0</code>.</td>
+              <td>Làm trọn mục A–F Unit 7; tự tóm tắt bằng miệng 6 câu <em>Discussion</em> theo khung <code>Definition → Mechanism → Prevention</code>.</td>
+            </tr>
+            <tr>
+              <td class="num">Ngày 25 – 28<br>(Tuần 4B)</td>
+              <td><strong>Tổng ôn cả 8 chuyên đề</strong><br>(383 từ)</td>
+              <td>Bật lọc <strong>Câu hay sai</strong> + <strong>Đến hạn hôm nay</strong>; mỗi ngày chạy 1 đề <strong>CBT 40–60 câu trộn tất cả Unit</strong> và 3 lượt Sprint 60s (Anh➔Việt &amp; Việt➔Anh).</td>
+              <td>Ôn lại 70 câu <em>Useful Expressions</em> và 7 bài <em>Listening</em> (đóng vai Bác sĩ – Bệnh nhân) trước kỳ thi học phần.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FULL-BLEED ACTION BAND -->
+    <section class="full-bleed-band">
+      <div class="measure">
+        <h2>Chiến lược thực thi an toàn cho hai ứng dụng song song</h2>
+        <p>Giữ tách biệt hai ứng dụng (<strong>Everyday English Pro</strong> cho HA 1 và <strong>Dental English Pro</strong> cho Chuyên ngành RHM) là lựa chọn rất thông minh vì hai bộ nhớ <code>comm_eng_pro_*</code> và <code>dental_pro_*</code> hoàn toàn độc lập, không bao giờ ghi đè nhau.</p>
+      </div>
+
+      <div class="band-cols">
+        <div>
+          <span class="band-tag">Bước 01 · Đồng bộ động cơ</span>
+          <h3>Nâng cấp Dental Pro lên lõi v6</h3>
+          <p>Dùng lệnh chuẩn để AI Studio cấy toàn bộ động cơ v6 (Ebbinghaus SRS, 4 Chặng, Quiz song ngữ + giải thích lỗi sai, Mic, UK/US) vào <code>Dental English Pro</code> mà giữ nguyên <strong>383 từ</strong> và tiền tố <code>dental_pro_*</code>.</p>
+        </div>
+        <div>
+          <span class="band-tag">Bước 02 · Nâng cấp nội dung RHM</span>
+          <h3>Bổ sung 35 gốc từ &amp; bẫy FDI/T-F</h3>
+          <p>Nạp thêm 30 gốc từ Latin/Hy Lạp vào <code>MEDICAL_ROOT_LEXICON</code> và gắn <code>grammarChoices</code> cho các câu bẫy kinh điển (FDI, phim X-quang, sâu răng 4 giai đoạn).</p>
+        </div>
+        <div>
+          <span class="band-tag">Bước 03 · Dọn gọn kho lưu trữ</span>
+          <h3>Xóa 2,08 MB tệp nháp cũ</h3>
+          <p>Xóa thư mục <code>public/assets/aistudio/</code> trong repo Dental English Pro và sao lưu JSON định kỳ mỗi cuối tuần để bảo toàn chuỗi Streak 28 ngày.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE -->
+    <section class="pull-quote">
+      <blockquote>“Với 383 thuật ngữ Răng Hàm Mặt, bí quyết không phải là học thuộc lòng từng chữ rời rạc mà là giải mã 35 gốc từ Latin/Hy Lạp kết hợp lịch ôn Ebbinghaus 1–3–7–14–30 ngày ngay trên chiếc app của chính bạn.”</blockquote>
+      <cite>Chiến lược nâng cấp &amp; vận hành Dental English Pro theo giáo trình UNIT 1–UNIT 7</cite>
+    </section>
+  </main>
+</body>
+</html>
