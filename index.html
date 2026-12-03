@@ -2517,6 +2517,8 @@
       } catch (e) {}
     }
 
+    let activeSpeechUtterance = null;
+    let speechQueueTimer = null;
     function speakText(text) {
       if (!text) return;
       const clean = text
@@ -2526,21 +2528,43 @@
         .filter(Boolean)
         .join(", ");
       if ("speechSynthesis" in window && clean) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        const targetLang = speechAccent === "en-GB" ? "en-GB" : "en-US";
-        u.lang = targetLang;
-        u.rate = speechRate;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        if (voices && voices.length > 0) {
-          const normTarget = targetLang.toLowerCase();
-          const matchedVoice =
-            voices.find(v => (v.lang || "").replace("_", "-").toLowerCase() === normTarget) ||
-            voices.find(v => (v.lang || "").replace("_", "-").toLowerCase().startsWith(normTarget)) ||
-            voices.find(v => (v.lang || "").toLowerCase().startsWith("en"));
-          if (matchedVoice) u.voice = matchedVoice;
+        if (speechQueueTimer) {
+          clearTimeout(speechQueueTimer);
+          speechQueueTimer = null;
         }
-        window.speechSynthesis.speak(u);
+        const synth = window.speechSynthesis;
+        const buildAndSpeak = () => {
+          try {
+            if (synth.paused) synth.resume();
+            const u = new SpeechSynthesisUtterance(clean);
+            activeSpeechUtterance = u;
+            const targetLang = speechAccent === "en-GB" ? "en-GB" : "en-US";
+            u.lang = targetLang;
+            u.rate = speechRate;
+            const voices = synth.getVoices ? synth.getVoices() : [];
+            if (voices && voices.length > 0) {
+              const normTarget = targetLang.toLowerCase();
+              const matchedVoice =
+                voices.find(v => (v.lang || "").replace("_", "-").toLowerCase() === normTarget) ||
+                voices.find(v => (v.lang || "").replace("_", "-").toLowerCase().startsWith(normTarget)) ||
+                voices.find(v => (v.lang || "").toLowerCase().startsWith("en"));
+              if (matchedVoice) u.voice = matchedVoice;
+            }
+            u.onend = () => { if (activeSpeechUtterance === u) activeSpeechUtterance = null; };
+            u.onerror = () => { if (activeSpeechUtterance === u) activeSpeechUtterance = null; };
+            synth.speak(u);
+          } catch (e) {}
+        };
+
+        if (synth.speaking || synth.pending) {
+          synth.cancel();
+          speechQueueTimer = setTimeout(() => {
+            speechQueueTimer = null;
+            buildAndSpeak();
+          }, 50);
+        } else {
+          buildAndSpeak();
+        }
       }
     }
 
@@ -2670,6 +2694,9 @@
 
       renderGuidedFlow();
       if (tabName === "dashboard") renderDashboard();
+      if (tabName === "flashcard" && autoAudio && fcPool[fcIndex]) {
+        speakText(fcPool[fcIndex].word);
+      }
       if (tabName === "cbt" && cbtPool.length > 0 && !document.getElementById("cbtExamView")?.classList.contains("hidden")) {
         updateCBTTimerDisplay();
       }
@@ -4160,6 +4187,9 @@
         sp.textContent = r;
         relBack.appendChild(sp);
       });
+      if (autoAudio && currentActiveTab === "flashcard" && item) {
+        speakText(item.word);
+      }
       saveStudyProgress();
     }
 
@@ -5452,7 +5482,6 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ không kèm bất kỳ giả
           applyEbbinghausSchedule(item, quality);
           syncCrossUnitSrs(item);
           saveDatabase(); triggerHaptic("success"); fcIndex++; saveStudyProgress(); renderFlashcard();
-          if (autoAudio && fcPool[fcIndex]) speakText(fcPool[fcIndex].word);
         };
       };
       bindSrs("btnSrsHard", 1, "hard"); bindSrs("btnSrsGood", 2, "good"); bindSrs("btnSrsEasy", 3, "easy");
